@@ -1,0 +1,17 @@
+# secrets
+web/config.js
+.env
+# Java build output
+*.class
+target/
+build/
+out/
+# large imagery
+*.tif
+*.tiff
+*.jp2
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

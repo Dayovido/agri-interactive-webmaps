@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "Agricultural interactive web maps from drone imagery"
+authors:
+  - family-names: Ajayi
+    given-names: Ayomikun David
+    orcid: "https://orcid.org/0009-0006-4878-3413"
+repository-code: "https://github.com/Dayovido/agri-interactive-webmaps"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Utilizing MapBox API, Java, and ICT in the creation of agricultural interactive maps for improved farm management and decision-making"
+  authors:
+    - family-names: Ajayi
+      given-names: Ayomikun David
+    - family-names: Boiarskii
+      given-names: Boris
+    - family-names: Aoyagi
+      given-names: Kouya
+    - family-names: Hasegawa
+      given-names: Hideo
+  journal: "AIMS Agriculture and Food"
+  volume: 9
+  issue: 2
+  start: 393
+  end: 410
+  year: 2024
+  doi: "10.3934/agrfood.2024023"

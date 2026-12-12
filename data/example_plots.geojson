@@ -1,0 +1,294 @@
+{
+ "type": "FeatureCollection",
+ "name": "example_plots (ILLUSTRATIVE, not study data)",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.035,
+       37.9152
+      ],
+      [
+       139.03554,
+       37.9152
+      ],
+      [
+       139.03554,
+       37.91574
+      ],
+      [
+       139.035,
+       37.91574
+      ],
+      [
+       139.035,
+       37.9152
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "plot_id": "P1",
+    "crop": "rice",
+    "ndvi_date1": 0.37,
+    "ndvi_date2": 0.53
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.0356,
+       37.9152
+      ],
+      [
+       139.03614,
+       37.9152
+      ],
+      [
+       139.03614,
+       37.91574
+      ],
+      [
+       139.0356,
+       37.91574
+      ],
+      [
+       139.0356,
+       37.9152
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "plot_id": "P2",
+    "crop": "soybean",
+    "ndvi_date1": 0.68,
+    "ndvi_date2": 0.69
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.0362,
+       37.9152
+      ],
+      [
+       139.03674,
+       37.9152
+      ],
+      [
+       139.03674,
+       37.91574
+      ],
+      [
+       139.0362,
+       37.91574
+      ],
+      [
+       139.0362,
+       37.9152
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "plot_id": "P3",
+    "crop": "rice",
+    "ndvi_date1": 0.55,
+    "ndvi_date2": 0.61
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.0368,
+       37.9152
+      ],
+      [
+       139.03734,
+       37.9152
+      ],
+      [
+       139.03734,
+       37.91574
+      ],
+      [
+       139.0368,
+       37.91574
+      ],
+      [
+       139.0368,
+       37.9152
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "plot_id": "P4",
+    "crop": "maize",
+    "ndvi_date1": 0.63,
+    "ndvi_date2": 0.78
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.035,
+       37.9158
+      ],
+      [
+       139.03554,
+       37.9158
+      ],
+      [
+       139.03554,
+       37.91634
+      ],
+      [
+       139.035,
+       37.91634
+      ],
+      [
+       139.035,
+       37.9158
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "plot_id": "P5",
+    "crop": "rice",
+    "ndvi_date1": 0.35,
+    "ndvi_date2": 0.31
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.0356,
+       37.9158
+      ],
+      [
+       139.03614,
+       37.9158
+      ],
+      [
+       139.03614,
+       37.91634
+      ],
+      [
+       139.0356,
+       37.91634
+      ],
+      [
+       139.0356,
+       37.9158
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "plot_id": "P6",
+    "crop": "soybean",
+    "ndvi_date1": 0.72,
+    "ndvi_date2": 0.78
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.0362,
+       37.9158
+      ],
+      [
+       139.03674,
+       37.9158
+      ],
+      [
+       139.03674,
+       37.91634
+      ],
+      [
+       139.0362,
+       37.91634
+      ],
+      [
+       139.0362,
+       37.9158
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "plot_id": "P7",
+    "crop": "rice",
+    "ndvi_date1": 0.68,
+    "ndvi_date2": 0.63
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       139.0368,
+       37.9158
+      ],
+      [
+       139.03734,
+       37.9158
+      ],
+      [
+       139.03734,
+       37.91634
+      ],
+      [
+       139.0368,
+       37.91634
+      ],
+      [
+       139.0368,
+       37.9158
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "plot_id": "P8",
+    "crop": "maize",
+    "ndvi_date1": 0.52,
+    "ndvi_date2": 0.65
+   }
+  }
+ ]
+}
