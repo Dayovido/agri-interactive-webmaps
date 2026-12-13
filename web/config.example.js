@@ -15,6 +15,5 @@ const CONFIG = {
     { label: 'NDVI – 24 Aug', style: 'mapbox://styles/dayovido/cl8y7bc86001l15mzf8idrw2l' }
   ],
   compare: [1, 2],                    // swipe page: left and right layers (positions in the list above)
-  compare: [1, 2],
   plots: '../data/muramatsu.geojson'   // field boundaries with a "description" property
 };
