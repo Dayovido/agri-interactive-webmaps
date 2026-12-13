@@ -11,8 +11,8 @@ const CONFIG = {
   zoom: 16.8,
   layers: [
     { label: 'True colour', style: 'mapbox://styles/dayovido/cl9gg7lgl000v15l9sxosgbg1' },
-    { label: 'NDVI – 2 Aug', style: 'mapbox://styles/dayovido/cl8y73z9q000h15ljlazazvm9' },
-    { label: 'NDVI – 24 Aug', style: 'mapbox://styles/dayovido/cl8y7bc86001l15mzf8idrw2l' }
+    { label: 'NDVI – 2 Aug 2022', style: 'mapbox://styles/dayovido/cl8y73z9q000h15ljlazazvm9' },
+    { label: 'NDVI – 24 Aug 2022', style: 'mapbox://styles/dayovido/cl8y7bc86001l15mzf8idrw2l' }
   ],
   compare: [1, 2],                    // swipe page: left and right layers (positions in the list above)
   plots: '../data/muramatsu.geojson'   // field boundaries with a "description" property

@@ -9,7 +9,7 @@ Web maps for Niigata University's Muramatsu Station farm, built from UAV multisp
 The maps let a farm manager:
 
 - **see field details on hover** (plot number, size, crop, test schedule),
-- **switch between drone layers**: true colour and NDVI from two flights (2 and 24 August),
+- **switch between drone layers**: true colour and NDVI from two flights (2 and 24 August 2022),
 - **swipe between the two NDVI dates** to see how the crops changed.
 
 ## Live demo
