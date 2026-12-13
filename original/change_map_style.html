@@ -1,0 +1,69 @@
+<!--
+  Change a map's style — code as published in Ajayi et al. (2024), AIMS Agriculture and Food 9(2):393-410.
+  Original JSFiddle: https://jsfiddle.net/moooris/zjpwtuv5/25/
+  Preserved unchanged for the record, except that the Mapbox access token has been replaced with a placeholder.
+  The map styles referenced here belong to the original Mapbox account (borisbo) and need that account's token to load.
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Switch true color/NDVI/DEM(MAIN)</title>
+
+  <style>
+    body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+#menu {
+  position: absolute;
+  background: #efefef;
+  padding: 10px;
+  font-family: 'Open Sans', sans-serif;
+}
+
+  </style>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.9.2/mapbox-gl.js"></script>
+<link rel="stylesheet" type="text/css" href="https://api.mapbox.com/mapbox-gl-js/v2.9.2/mapbox-gl.css">
+</head>
+<body>
+  <div id="map"></div>
+
+<div id="menu">
+    <input id="cjkoylmsh348l2so6p5ykf7nw" type="radio" name="rtoggle" checked="checked">
+    <label for="cjkoylmsh348l2so6p5ykf7nw">True color</label>
+    <input id="cl6d8o5ti001614pgli31pli2" type="radio" name="rtoggle" value="light">
+    <label for="cl6d8o5ti001614pgli31pli2">NDVI</label>
+    <input id="cl6echusk000114lcqcft6scm" type="radio" name="rtoggle" value="light">
+    <label for="cl6echusk000114lcqcft6scm">DEM</label>
+</div>
+
+  <script>
+    	mapboxgl.accessToken = 'YOUR_MAPBOX_PUBLIC_TOKEN';
+    const map = new mapboxgl.Map({
+        container: 'map',
+        style: 'mapbox://styles/borisbo/cjkoylmsh348l2so6p5ykf7nw',
+        center: [139.193362, 37.692834],
+        zoom: 15.68 
+    });
+    const layerList = document.getElementById('menu');
+    const inputs = layerList.getElementsByTagName('input');
+    for (const input of inputs) {
+        input.onclick = (layer) => {
+            const layerId = layer.target.id;
+            map.setStyle('mapbox://styles/borisbo/' + layerId);
+        };
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,740 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                            "description":
+                                "<strong>No.1 (100a)</strong><p>Pastureland</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.194014,
+                                37.690198
+                            ],
+                            [
+                                139.195236,
+                                37.690272
+                            ],
+                            [
+                                139.195163,
+                                37.691192
+                            ],
+                            [
+                                139.193951,
+                                37.691125
+                            ],
+                            [
+                                139.194014,
+                                37.690198
+                            ]
+                        ]
+                    ]
+                ]
+            },
+                "id": 1
+        },
+        {
+            "type": "Feature",
+             "properties": {
+                            "description":
+                                "<strong>No.2 (100a)</strong><p>Test field Tomato 0.3a</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.193884,
+                                37.692084
+                            ],
+                            [
+                                139.193956,
+                                37.691146
+                            ],
+                            [
+                                139.195163,
+                                37.691221
+                            ],
+                            [
+                                139.195037,
+                                37.692127
+                            ],
+                            [
+                                139.193884,
+                                37.692084
+                            ]
+                        ]
+                    ]
+                ]
+            },
+      
+                "id": 2
+            
+        },
+        {
+            "type": "Feature",
+             "properties": {
+                            "description":
+                                "<strong>No.3 (100a)</strong><p>Blue soybean (Echigo Midori) Magnesium lime   40kg/10a</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.193848,
+                                37.693
+                            ],
+                            [
+                                139.193902,
+                                37.692109
+                            ],
+                            [
+                                139.195055,
+                                37.692166
+                            ],
+                            [
+                                139.19501,
+                                37.693079
+                            ],
+                            [
+                                139.193848,
+                                37.693
+                            ]
+                        ]
+                    ]
+                ]
+            },
+          
+                "id": 3
+            
+        },
+        {
+            "type": "Feature",
+              "properties": {
+                            "description":
+                                "<strong>No.4 (100a)</strong><p>Watermelon 15a (2 rows)   Magnesium lime 40kg/10a   Chemical 7.2kg     Chicken manure 15kg/1 row    Edamame seeds 10a     Daikon 10a </p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.193776,
+                                37.693927
+                            ],
+                            [
+                                139.193848,
+                                37.693025
+                            ],
+                            [
+                                139.195145,
+                                37.693118
+                            ],
+                            [
+                                139.195019,
+                                37.694006
+                            ],
+                            [
+                                139.193776,
+                                37.693927
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 4
+            
+        },
+        {
+            "type": "Feature",
+             "properties": {
+                            "description":
+                                "<strong>No.5 (100a)</strong><p>Edamame 2a    Sweet potato 3a    Garlic 2a</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.193699,
+                                37.69489
+                            ],
+                            [
+                                139.193776,
+                                37.693959
+                            ],
+                            [
+                                139.195037,
+                                37.69402
+                            ],
+                            [
+                                139.194875,
+                                37.694933
+                            ],
+                            [
+                                139.193699,
+                                37.69489
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 5
+            
+        },
+        {
+            "type": "Feature",
+             "properties": {
+                            "description":
+                                "<strong>No.6 (65a)</strong><p>Grassland (Italian ryegrass)      Seeded on October 12, 2020</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.192685,
+                                37.691014
+                            ],
+                            [
+                                139.193794,
+                                37.690326
+                            ],
+                            [
+                                139.194005,
+                                37.690308
+                            ],
+                            [
+                                139.193915,
+                                37.6911
+                            ],
+                            [
+                                139.192685,
+                                37.691014
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 6
+            
+        },
+        {
+            "type": "Feature",
+              "properties": {
+                            "description":
+                                "<strong>No.7 (100a)</strong><p>Grassland (Orchard grass, Akimidori II)      Seeded on October 1, 2020</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.192663,
+                                37.692023
+                            ],
+                            [
+                                139.192717,
+                                37.691053
+                            ],
+                            [
+                                139.193938,
+                                37.691132
+                            ],
+                            [
+                                139.193843,
+                                37.692095
+                            ],
+                            [
+                                139.192663,
+                                37.692023
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 7
+            
+        },
+        {
+            "type": "Feature",
+             "properties": {
+                            "description":
+                                "<strong>No.8 (100a)</strong><p>Blue soybean (Echigo Midori) Magnesium lime 40kg/10a</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.192599,
+                                37.692936
+                            ],
+                            [
+                                139.192654,
+                                37.692045
+                            ],
+                            [
+                                139.193879,
+                                37.69213
+                            ],
+                            [
+                                139.193812,
+                                37.693
+                            ],
+                            [
+                                139.192599,
+                                37.692936
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 8
+            
+        },
+        {
+            "type": "Feature",
+             "properties": {
+                            "description":
+                                "<strong>No.9 (100a)</strong><p>Grassland (Italian ryegrass)      Seeded 2021/10/10</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.192514,
+                                37.693902
+                            ],
+                            [
+                                139.192599,
+                                37.692965
+                            ],
+                            [
+                                139.193816,
+                                37.693025
+                            ],
+                            [
+                                139.193721,
+                                37.693967
+                            ],
+                            [
+                                139.192514,
+                                37.693902
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 9
+            
+        },
+        {
+            "type": "Feature",
+              "properties": {
+                            "description":
+                                "<strong>No.10 (100a)</strong><p>Grassland (Orchard grass, Akimidori II)      Seeded on October 10, 2017</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.192473,
+                                37.694812
+                            ],
+                            [
+                                139.192523,
+                                37.693931
+                            ],
+                            [
+                                139.193735,
+                                37.693995
+                            ],
+                            [
+                                139.193649,
+                                37.694897
+                            ],
+                            [
+                                139.192473,
+                                37.694812
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 10
+            
+        },
+        {
+            "type": "Feature",
+              "properties": {
+                            "description":
+                                "<strong>No.11 (51a)</strong><p>Grassland (Orchard grass, Natsumidori)       Sown on October 4, 2021</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.191455,
+                                37.691941
+                            ],
+                            [
+                                139.192676,
+                                37.691036
+                            ],
+                            [
+                                139.192631,
+                                37.692013
+                            ],
+                            [
+                                139.191455,
+                                37.691941
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 11
+            
+        },
+        {
+            "type": "Feature",
+             "properties": {
+                            "description":
+                                "<strong>No.12 (100a)</strong><p>Grassland (orchard grass)              Seeded on October 17, 2019</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.19136,
+                                37.692883
+                            ],
+                            [
+                                139.191446,
+                                37.691959
+                            ],
+                            [
+                                139.19264,
+                                37.692045
+                            ],
+                            [
+                                139.192572,
+                                37.692943
+                            ],
+                            [
+                                139.19136,
+                                37.692883
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 12
+            
+        },
+        {
+            "type": "Feature",
+             "properties": {
+                            "description":
+                                "<strong>No.13 (100a)</strong><p>Grassland (chard grass, red clover II)</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.19132,
+                                37.693835
+                            ],
+                            [
+                                139.191365,
+                                37.692908
+                            ],
+                            [
+                                139.192563,
+                                37.692968
+                            ],
+                            [
+                                139.192473,
+                                37.693895
+                            ],
+                            [
+                                139.19132,
+                                37.693835
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 13
+            
+        },
+        {
+            "type": "Feature",
+             "properties": {
+                            "description":
+                                "<strong>No.14 (100a)</strong><p>Exam location</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.191257,
+                                37.694755
+                            ],
+                            [
+                                139.191324,
+                                37.69386
+                            ],
+                            [
+                                139.192491,
+                                37.69392
+                            ],
+                            [
+                                139.192455,
+                                37.694829
+                            ],
+                            [
+                                139.191257,
+                                37.694755
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 14
+            
+        },
+        {
+            "type": "Feature",
+             "properties": {
+                            "description":
+                                "<strong>No.15 (42a)</strong><p>Grassland (Orchard grass, Natsumidori)      Sown on October 5, 2019</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.190306,
+                                37.692829
+                            ],
+                            [
+                                139.191432,
+                                37.691963
+                            ],
+                            [
+                                139.191338,
+                                37.692893
+                            ],
+                            [
+                                139.190306,
+                                37.692829
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 15
+            
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                            "description":
+                                "<strong>No.16 (50a)</strong><p>Planned grassland area           Italian ryegrass</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.190684,
+                                37.693788
+                            ],
+                            [
+                                139.190765,
+                                37.692875
+                            ],
+                            [
+                                139.191331,
+                                37.692913
+                            ],
+                            [
+                                139.191284,
+                                37.693827
+                            ],
+                            [
+                                139.190684,
+                                37.693788
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 16
+            
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                            "description":
+                                "<strong>No.17 (40a)</strong><p>Test field (nursery field, cedar)</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.193735,
+                                37.695387
+                            ],
+                            [
+                                139.193715,
+                                37.694912
+                            ],
+                            [
+                                139.194871,
+                                37.69496
+                            ],
+                            [
+                                139.194832,
+                                37.695305
+                            ],
+                            [
+                                139.193735,
+                                37.695387
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 17
+            
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                            "description":
+                                "<strong>No.18 (70a)</strong><p>Planned grassland area          Italian ryegrass</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.189844,
+                                37.694946
+                            ],
+                            [
+                                139.18988,
+                                37.694768
+                            ],
+                            [
+                                139.191218,
+                                37.694779
+                            ],
+                            [
+                                139.192336,
+                                37.69485
+                            ],
+                            [
+                                139.19212,
+                                37.695181
+                            ],
+                            [
+                                139.189844,
+                                37.694946
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 18
+            
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                            "description":
+                                "<strong>No.19 (30a)</strong><p>Fallow land</p>"
+                        },
+            "geometry": {
+                "type": "MultiPolygon",
+                "coordinates": [
+                    [
+                        [
+                            [
+                                139.192759,
+                                37.695203
+                            ],
+                            [
+                                139.192615,
+                                37.694861
+                            ],
+                            [
+                                139.193625,
+                                37.694939
+                            ],
+                            [
+                                139.193557,
+                                37.695256
+                            ],
+                            [
+                                139.192759,
+                                37.695203
+                            ]
+                        ]
+                    ]
+                ]
+            },
+             
+                "id": 19
+            
+        }
+    ]
+}

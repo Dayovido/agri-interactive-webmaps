@@ -1,64 +1,73 @@
-# Agricultural interactive web maps from drone imagery
+# Interactive farm maps from drone imagery (Mapbox GL JS)
 
-Code and example data for building interactive farm maps from UAV (drone) imagery with the **Mapbox API**, **Java** and standard web tools, as described in:
+Web maps for Niigata University's Muramatsu Station farm, built from UAV multispectral imagery and Mapbox, from:
 
 > Ajayi, A.D., Boiarskii, B., Aoyagi, K., Hasegawa, H. (2024). Utilizing MapBox API, Java, and ICT in the creation of agricultural interactive maps for improved farm management and decision-making. *AIMS Agriculture and Food*, 9(2), 393–410. https://doi.org/10.3934/agrfood.2024023
 
+![Drone true-colour layer with field outlines](docs/figures/truecolor_plots.png)
+
 The maps let a farm manager:
 
-- **see field values on hover** (pop-ups showing plot attributes),
-- **swipe between two maps** (for example, two dates or two indices),
-- **change the map style** (satellite, streets, outdoor).
-
-<!-- Replace with a screenshot of your map: save it as docs/figures/demo.png -->
-![Demo of the interactive map](docs/figures/demo.png)
+- **see field details on hover** (plot number, size, crop, test schedule),
+- **switch between drone layers** (true colour, NDVI and more),
+- **swipe between two layers** to compare them.
 
 ## Live demo
 
-<!-- After enabling GitHub Pages (see the START_HERE guide, step 7), the map is served here: -->
-https://Dayovido.github.io/agri-interactive-webmaps/web/
+https://dayovido.github.io/agri-interactive-webmaps/web/ <!-- active once GitHub Pages and the Mapbox token are set up -->
 
 ## Workflow
 
 ```
-Drone flight ──► orthomosaic / index rasters ──► vector plots (GeoJSON)
-                                                     │
-                     Java tools (src/) ──────────────┤  convert, attach attributes
-                                                     ▼
-                             web/ (Mapbox GL JS) ──► interactive map in the browser
+DJI Matrice 100 + MicaSense RedEdge ─► Agisoft Metashape ─► orthomosaic, DEM
+                                                          │
+                                              QGIS: NDVI, true colour, field polygons (GeoJSON)
+                                                          │
+                                  Mapbox Studio: tilesets + styles ─► Mapbox GL JS web map
 ```
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `web/` | The web map: `index.html`, `map.js`, `style.css`, `config.example.js` |
-| `src/` | Java source used to prepare map layers |
-| `data/` | Small example GeoJSON layers (no raw imagery; see *Data*) |
-| `docs/figures/` | Screenshots and figures |
+| `web/` | Rebuilt web map: `index.html` (hover pop-ups + layer switch), `compare.html` (swipe), `style.css`, `config.example.js` |
+| `original/` | The three code examples exactly as published in the paper (JSFiddle), kept for the record |
+| `data/` | Field boundaries for the station's 19 fields (`muramatsu.geojson`) and data notes |
+| `docs/figures/` | Map screenshots |
+
+### Original vs rebuilt code
+
+The paper's code was published as three JSFiddle examples ([pop-up on hover](https://jsfiddle.net/moooris/m8a7bet9/47/), [swipe between maps](https://jsfiddle.net/moooris/vjk0mxsn/2/), [change map style](https://jsfiddle.net/moooris/zjpwtuv5/25/)). Copies are in `original/` with the Mapbox token removed. They load map styles from the original Mapbox account used for the paper.
+
+`web/` combines the same three functions into one small site that runs from my own Mapbox account, on Mapbox GL JS v3. Changes from the original: hover highlighting now works for any GeoJSON (`generateId`), the field layer survives style switches, and the access token, style IDs and layer names live in one config file.
+
+The implementation is client-side **JavaScript** (Mapbox GL JS), HTML and CSS.
 
 ## Run it locally
 
-1. Get a free **public** Mapbox access token at <https://account.mapbox.com/>.
-2. Copy `web/config.example.js` to `web/config.js` and paste your token there.
-   `config.js` is listed in `.gitignore`, so your token is never uploaded.
-3. From the `web/` folder start a small local server and open the page:
-   ```bash
-   cd web
-   python3 -m http.server 8000
-   # open http://localhost:8000
-   ```
+```bash
+python3 -m http.server 8000      # from the repository root
+# open http://localhost:8000/web/
+```
 
-> **About tokens:** never commit a Mapbox *secret* token (starts with `sk.`). For a public demo on GitHub Pages, use a *public* token (`pk.`) restricted to your Pages URL in the Mapbox account settings.
+Map settings (Mapbox token, style IDs, layer names, start position) are in `web/config.js`. The token there is a **public** Mapbox token restricted to `https://dayovido.github.io/*`, so it only works on the live site. To run locally, add `http://localhost:*` to its allowed URLs, or put your own public token in the file. Never use a secret (`sk.`) token.
 
-## Data
+## Credits
 
-Raw drone imagery is not included because of size. `data/example_plots.geojson` is a small illustrative layer so the map runs out of the box. <!-- If you can share processed layers from the study, add them here and describe the source, date and processing. -->
+| Contribution | People |
+|---|---|
+| Conceptualisation | H. Hasegawa, B. Boiarskii |
+| Methodology | A.D. Ajayi, B. Boiarskii |
+| Software | A.D. Ajayi, K. Aoyagi, B. Boiarskii |
+| Drone data and curation | B. Boiarskii; Laboratory for Bioproduction and Machinery, Niigata University |
+| Supervision | H. Hasegawa |
+
+Original code and lab page: https://www.agr.niigata-u.ac.jp/~bpm/muramatsu.html
 
 ## Citation
 
-If you use this code, please cite the paper above. GitHub shows a **"Cite this repository"** button generated from [`CITATION.cff`](CITATION.cff).
+Please cite the paper above. GitHub's **"Cite this repository"** button uses [`CITATION.cff`](CITATION.cff).
 
 ## Licence
 
-Code: MIT ([LICENSE](LICENSE)). Figures and text: CC BY 4.0.
+Code in `web/`: MIT ([LICENSE](LICENSE)). Code in `original/` is reproduced from the openly shared examples cited in the article; rights stay with its authors. Map screenshots include Mapbox basemap imagery (© Mapbox, © Maxar) and are shown for illustration only.

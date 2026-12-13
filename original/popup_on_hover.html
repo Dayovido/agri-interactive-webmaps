@@ -1,0 +1,133 @@
+<!--
+  Display popup on mouse hover — code as published in Ajayi et al. (2024), AIMS Agriculture and Food 9(2):393-410.
+  Original JSFiddle: https://jsfiddle.net/moooris/m8a7bet9/47/
+  Preserved unchanged for the record, except that the Mapbox access token has been replaced with a placeholder.
+  The map styles referenced here belong to the original Mapbox account (borisbo) and need that account's token to load.
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Popup and info(MAIN)</title>
+
+  <style>
+    body {
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+.mapboxgl-popup {
+  max-width: 400px;
+  font: 12px/20px 'Helvetica Neue', Arial, Helvetica, sans-serif;
+}
+
+  </style>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.9.2/mapbox-gl.js"></script>
+<link rel="stylesheet" type="text/css" href="https://api.mapbox.com/mapbox-gl-js/v2.9.2/mapbox-gl.css">
+</head>
+<body>
+  <div id="map"></div>https://jsfiddle.net/moooris/m8a7bet9/37/#
+<div id="comparison-container">
+    <div id="before" class="map"></div>
+    <div id="after" class="map"></div>
+</div>
+
+  <script>
+    mapboxgl.accessToken = 'YOUR_MAPBOX_PUBLIC_TOKEN';
+const map = new mapboxgl.Map({
+  container: 'map', 
+  style: 'mapbox://styles/borisbo/cjkoylmsh348l2so6p5ykf7nw',
+  center: [139.193362, 37.692834], 
+  zoom: 15.68 
+});
+let hoveredStateId = null;
+
+map.on('load', () => {
+  map.addSource('places', {
+    'type': 'geojson',
+    'data': 'https://gist.githubusercontent.com/Borissensei/3ffbdd79ca48ece4dd9a53fba8370d0b/raw/d2dacde3a55e8c944365309849ce4aa0d44facec/muramatsu.geojson'
+  });
+  map.addLayer({
+    'id': 'state-fills',
+    'type': 'fill',
+    'source': 'places',
+    'paint': {
+      'fill-color': '#627BC1',
+      'fill-opacity': [
+        'case',
+        ['boolean', ['feature-state', 'hover'], false],
+        0.4,
+        0
+      ]
+    }
+  });
+  map.addLayer({
+    'id': 'state-borders',
+    'type': 'line',
+    'source': 'places',
+    'layout': {},
+    'paint': {
+      'line-color': '#627BC1',
+      'line-width': 2
+    }
+  });
+  const popup = new mapboxgl.Popup({
+    closeButton: false,
+    closeOnClick: false
+  });
+  map.on('mousemove', 'state-fills', (e) => {
+    map.getCanvas().style.cursor = 'pointer';
+
+    // Copy coordinates array.
+    const coordinates = e.features[0].geometry.coordinates.slice();
+    const description = e.features[0].properties.description;
+    popup.setLngLat(e.lngLat).setHTML(description).addTo(map);
+  });
+  map.on('mouseleave', 'state-fills', () => {
+    map.getCanvas().style.cursor = '';
+    popup.remove();
+  });
+  map.on('mousemove', 'state-fills', (e) => {
+    if (e.features.length > 0) {
+      if (hoveredStateId !== null) {
+        map.setFeatureState({
+          source: 'places',
+          id: hoveredStateId
+        }, {
+          hover: false
+        });
+      }
+      hoveredStateId = e.features[0].id;
+      map.setFeatureState({
+        source: 'places',
+        id: hoveredStateId
+      }, {
+        hover: true
+      });
+    }
+  });
+  map.on('mouseleave', 'state-fills', () => {
+    if (hoveredStateId !== null) {
+      map.setFeatureState({
+        source: 'places',
+        id: hoveredStateId
+      }, {
+        hover: false
+      });
+    }
+    hoveredStateId = null;
+  });
+});
+
+  </script>
+</body>
+</html>

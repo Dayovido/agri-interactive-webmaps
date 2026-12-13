@@ -2,31 +2,90 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Farm interactive map</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muramatsu Station interactive farm map</title>
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet">
-  <link href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-compare/v0.4.0/mapbox-gl-compare.css" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
 </head>
 <body>
-  <div id="panel">
-    <h1>Farm interactive map</h1>
-    <label for="style-select">Map style</label>
-    <select id="style-select">
-      <option value="mapbox://styles/mapbox/satellite-streets-v12">Satellite</option>
-      <option value="mapbox://styles/mapbox/streets-v12">Streets</option>
-      <option value="mapbox://styles/mapbox/outdoors-v12">Outdoors</option>
-    </select>
-    <p class="hint">Hover over a plot to see its values. Drag the slider to compare the two maps.</p>
-  </div>
-  <div id="comparison-container">
-    <div id="before" class="map"></div>
-    <div id="after" class="map"></div>
+  <div id="map"></div>
+  <div class="panel">
+    <h1>Muramatsu Station, Niigata University</h1>
+    <fieldset id="layers">
+      <legend>Drone layer</legend>
+    </fieldset>
+    <p class="hint">Hover over a field to see its details.</p>
+    <p class="hint"><a href="compare.html">Swipe compare two layers →</a></p>
   </div>
 
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js"></script>
-  <script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-compare/v0.4.0/mapbox-gl-compare.js"></script>
   <script src="config.js"></script>
-  <script src="map.js"></script>
+  <script>
+    // Rebuilt from the published "display popup on hover" and "change a map's style"
+    // examples (see ../original/). Uses the author's own Mapbox styles.
+    if (typeof CONFIG === 'undefined') {
+      document.body.innerHTML = '<p style="padding:2em">Missing web/config.js. Copy config.example.js to config.js and add your Mapbox token.</p>';
+      throw new Error('config.js missing');
+    }
+    mapboxgl.accessToken = CONFIG.token;
+    const map = new mapboxgl.Map({
+      container: 'map',
+      style: CONFIG.layers[0].style,
+      center: CONFIG.center,
+      zoom: CONFIG.zoom
+    });
+    map.addControl(new mapboxgl.NavigationControl());
+    map.addControl(new mapboxgl.ScaleControl());
+
+    let hoveredId = null;
+    const popup = new mapboxgl.Popup({ closeButton: false, closeOnClick: false });
+
+    // Field layers are re-added every time the base style changes.
+    function addFields() {
+      if (map.getSource('fields')) return;
+      map.addSource('fields', { type: 'geojson', data: CONFIG.plots, generateId: true });
+      map.addLayer({
+        id: 'field-fills', type: 'fill', source: 'fields',
+        paint: {
+          'fill-color': '#627BC1',
+          'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.4, 0]
+        }
+      });
+      map.addLayer({
+        id: 'field-borders', type: 'line', source: 'fields',
+        paint: { 'line-color': '#627BC1', 'line-width': 2 }
+      });
+    }
+    map.on('style.load', addFields);
+
+    map.on('mousemove', 'field-fills', (e) => {
+      if (!e.features.length) return;
+      map.getCanvas().style.cursor = 'pointer';
+      const f = e.features[0];
+      if (hoveredId !== null) map.setFeatureState({ source: 'fields', id: hoveredId }, { hover: false });
+      hoveredId = f.id;
+      map.setFeatureState({ source: 'fields', id: hoveredId }, { hover: true });
+      const html = f.properties.description || `<strong>${f.properties.name || 'Field'}</strong>`;
+      popup.setLngLat(e.lngLat).setHTML(html).addTo(map);
+    });
+    map.on('mouseleave', 'field-fills', () => {
+      map.getCanvas().style.cursor = '';
+      if (hoveredId !== null) map.setFeatureState({ source: 'fields', id: hoveredId }, { hover: false });
+      hoveredId = null;
+      popup.remove();
+    });
+
+    const box = document.getElementById('layers');
+    CONFIG.layers.forEach((layer, i) => {
+      const label = document.createElement('label');
+      label.innerHTML = `<input type="radio" name="layer" value="${i}" ${i === 0 ? 'checked' : ''}> ${layer.label}`;
+      label.querySelector('input').addEventListener('change', () => {
+        hoveredId = null;
+        popup.remove();
+        map.setStyle(layer.style);
+      });
+      box.appendChild(label);
+    });
+  </script>
 </body>
 </html>

@@ -1,5 +1,18 @@
-// Copy this file to config.js and paste your PUBLIC Mapbox token (starts with "pk.").
-// config.js is ignored by Git so the token is not uploaded.
-// For GitHub Pages you must commit a public token: restrict it to your Pages URL
-// in https://account.mapbox.com/access-tokens/ first.
-const MAPBOX_TOKEN = 'pk.PASTE_YOUR_PUBLIC_TOKEN_HERE';
+// Mapbox settings for the web map.
+//
+// TOKEN: a PUBLIC token (starts with "pk."), restricted in your Mapbox account
+//   (Access tokens -> URL restrictions) to https://dayovido.github.io/*
+//   Never put a secret "sk." token here.
+// LAYERS: Mapbox Studio style IDs. The first layer loads first; the first two
+//   are used on the swipe-compare page. Edit the labels to match each style.
+const CONFIG = {
+  token: 'pk.PASTE_YOUR_PUBLIC_TOKEN_HERE',
+  center: [139.1938, 37.6925],   // Niigata University Muramatsu Station
+  zoom: 16.8,
+  layers: [
+    { label: 'Layer 1', style: 'mapbox://styles/dayovido/cl9gg7lgl000v15l9sxosgbg1' },
+    { label: 'Layer 2', style: 'mapbox://styles/dayovido/cl8y73z9q000h15ljlazazvm9' },
+    { label: 'Layer 3', style: 'mapbox://styles/dayovido/cl8y7bc86001l15mzf8idrw2l' }
+  ],
+  plots: '../data/muramatsu.geojson'   // field boundaries with a "description" property
+};

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swipe compare</title>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet">
+  <link href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-compare/v0.4.0/mapbox-gl-compare.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="comparison-container">
+    <div id="before" class="map"></div>
+    <div id="after" class="map"></div>
+  </div>
+  <div class="panel">
+    <h1>Drag the slider</h1>
+    <p class="hint" id="legend"></p>
+    <p class="hint"><a href="index.html">← Back to field map</a></p>
+  </div>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js"></script>
+  <script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-compare/v0.4.0/mapbox-gl-compare.js"></script>
+  <script src="config.js"></script>
+  <script>
+    // Rebuilt from the published "swipe between maps" example (see ../original/).
+    if (typeof CONFIG === 'undefined') {
+      document.body.innerHTML = '<p style="padding:2em">Missing web/config.js. Copy config.example.js to config.js and add your Mapbox token.</p>';
+      throw new Error('config.js missing');
+    }
+    mapboxgl.accessToken = CONFIG.token;
+    const opts = { center: CONFIG.center, zoom: CONFIG.zoom };
+    const before = new mapboxgl.Map({ container: 'before', style: CONFIG.layers[0].style, ...opts });
+    const after = new mapboxgl.Map({ container: 'after', style: CONFIG.layers[1].style, ...opts });
+    new mapboxgl.Compare(before, after, '#comparison-container');
+    document.getElementById('legend').textContent = `Left: ${CONFIG.layers[0].label} · Right: ${CONFIG.layers[1].label}`;
+  </script>
+</body>
+</html>

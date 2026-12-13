@@ -1,0 +1,76 @@
+<!--
+  Swipe between maps — code as published in Ajayi et al. (2024), AIMS Agriculture and Food 9(2):393-410.
+  Original JSFiddle: https://jsfiddle.net/moooris/vjk0mxsn/2/
+  Preserved unchanged for the record, except that the Mapbox access token has been replaced with a placeholder.
+  The map styles referenced here belong to the original Mapbox account (borisbo) and need that account's token to load.
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swipe between maps(MAIN)</title>
+
+  <style>
+    
+body { margin: 0; padding: 0; }
+#map { position: absolute; top: 0; bottom: 0; width: 100%; }
+
+    body {
+        overflow: hidden;
+    }
+
+    body * {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+
+    .map {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+    }
+
+  </style>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.10.0/mapbox-gl.js"></script>
+<script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-compare/v0.4.0/mapbox-gl-compare.js"></script>
+<link rel="stylesheet" type="text/css" href="https://api.mapbox.com/mapbox-gl-js/v2.10.0/mapbox-gl.css">
+<link rel="stylesheet" type="text/css" href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-compare/v0.4.0/mapbox-gl-compare.css">
+</head>
+<body>
+  
+<div id="comparison-container">
+    <div id="before" class="map"></div>
+    <div id="after" class="map"></div>
+</div>
+
+
+
+
+  <script>
+    
+	mapboxgl.accessToken = 'YOUR_MAPBOX_PUBLIC_TOKEN';
+    const beforeMap = new mapboxgl.Map({
+        container: 'before',
+        style: 'mapbox://styles/borisbo/cl6d8o5ti001614pgli31pli2',
+        center: [139.193362, 37.692834],
+        zoom: 15.98
+    });
+    const afterMap = new mapboxgl.Map({
+        container: 'after',
+        style: 'mapbox://styles/borisbo/cjkoylmsh348l2so6p5ykf7nw',
+        center: [139.193362, 37.692834],
+        zoom: 15.98
+    });
+    const container = '#comparison-container';
+
+    const map = new mapboxgl.Compare(beforeMap, afterMap, container, {
+    });
+  </script>
+</body>
+</html>
