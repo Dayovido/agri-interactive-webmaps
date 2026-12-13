@@ -1,5 +1,5 @@
 # secrets
-web/config.js
+# web/config.js is committed on purpose: it holds a PUBLIC Mapbox token restricted to https://dayovido.github.io/
 .env
 # Java build output
 *.class
